@@ -5,6 +5,7 @@ import { css } from '@emotion/react';
 import IframeResizer from 'iframe-resizer-react';
 
 import Layout, { Panel } from '../components/Layout';
+import SiteHead from '../components/SiteHead';
 import Content, { HTMLContent } from '../components/Content';
 
 export const HirePageTemplate = ({ title, content, contentComponent }) => {
@@ -57,6 +58,8 @@ HirePage.propTypes = {
 };
 
 export default HirePage;
+
+export const Head = () => <SiteHead />;
 
 export const HirePageQuery = graphql`
   query HirePage($id: String!) {

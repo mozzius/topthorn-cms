@@ -4,6 +4,7 @@ import { graphql } from 'gatsby';
 
 import PreviewCompatibleImage from '../components/PreviewCompatibleImage';
 import Layout, { Panel } from '../components/Layout';
+import SiteHead from '../components/SiteHead';
 import Content, { HTMLContent } from '../components/Content';
 import Blurbs from '../components/Blurbs';
 
@@ -59,6 +60,8 @@ AboutPage.propTypes = {
 };
 
 export default AboutPage;
+
+export const Head = () => <SiteHead />;
 
 export const aboutPageQuery = graphql`query AboutPage($id: String!) {
   markdownRemark(id: {eq: $id}) {

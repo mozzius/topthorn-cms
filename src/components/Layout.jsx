@@ -1,9 +1,6 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
-import useSiteMetadata from './SiteMetadata';
-import { withPrefix } from 'gatsby';
 import styled from '@emotion/styled';
 
 const Centered = styled.div`
@@ -25,40 +22,9 @@ export const Panel = styled.section`
   flex-shrink: 0;
 `;
 
-const Layout = ({ title: pageTitle, children }) => {
-  const { title, description } = useSiteMetadata();
-  const titleContent = pageTitle ? `${title} | ${pageTitle}` : title;
+const Layout = ({ children }) => {
   return (
     <Centered big>
-      <Helmet>
-        <html lang="en" />
-        <title>{title}</title>
-        <meta name="description" content={description} />
-
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href={`${withPrefix('/')}img/apple-icon-180x180.png`}
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          href={`${withPrefix('/')}img/favicon-32x32.png`}
-          sizes="32x32"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          href={`${withPrefix('/')}img/favicon-16x16.png`}
-          sizes="16x16"
-        />
-
-        <meta name="theme-color" content="#2f2d5f" />
-
-        <meta property="og:type" content="business.business" />
-        <meta property="og:title" content={titleContent} />
-        <meta property="og:url" content="/" />
-      </Helmet>
       <Navbar />
       <Centered>{children}</Centered>
       <Footer />

@@ -5,6 +5,7 @@ import { css } from '@emotion/react';
 import IframeResizer from 'iframe-resizer-react';
 
 import Layout, { Panel } from '../components/Layout';
+import SiteHead from '../components/SiteHead';
 import Content, { HTMLContent } from '../components/Content';
 
 export const EventsPageTemplate = ({ title, content, contentComponent }) => {
@@ -59,6 +60,8 @@ EventsPage.propTypes = {
 };
 
 export default EventsPage;
+
+export const Head = () => <SiteHead />;
 
 export const EventsPageQuery = graphql`
   query EventsPage($id: String!) {

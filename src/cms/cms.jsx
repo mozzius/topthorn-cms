@@ -1,8 +1,6 @@
 import React from 'react';
 
-import CMS from 'netlify-cms-app';
-import uploadcare from 'netlify-cms-media-library-uploadcare';
-import cloudinary from 'netlify-cms-media-library-cloudinary';
+import CMS from 'decap-cms-app';
 
 import IndexPagePreview from './preview-templates/IndexPagePreview';
 import AboutPagePreview from './preview-templates/AboutPagePreview';
@@ -14,9 +12,6 @@ import ContactPagePreview from './preview-templates/ContactPagePreview';
 import PhotosPagePreview from './preview-templates/PhotosPagePreview';
 
 import CSSInjector from './CSSInjector';
-
-CMS.registerMediaLibrary(uploadcare);
-CMS.registerMediaLibrary(cloudinary);
 
 CMS.registerPreviewTemplate('index', (props) => (
   <CSSInjector>
