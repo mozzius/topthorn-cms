@@ -1,9 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { graphql } from 'gatsby';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
-import styled from '@emotion/styled';
+import { ExternalLink } from 'lucide-react';
 import { OutboundLink } from 'gatsby-plugin-google-analytics';
 
 import Layout, { Panel } from '../components/Layout';
@@ -11,11 +9,6 @@ import SiteHead from '../components/SiteHead';
 import Content, { HTMLContent } from '../components/Content';
 import BigLink from '../components/BigLink';
 import ImageGallery from '../components/ImageGallery';
-
-const Icon = styled(FontAwesomeIcon)`
-  height: 16px;
-  margin-left: 10px;
-`;
 
 const BigLinkExternal = BigLink.withComponent(OutboundLink);
 
@@ -38,7 +31,7 @@ export const PhotosPageTemplate = ({
         rel="noopener noreferrer"
       >
         {button}
-        <Icon icon={faExternalLinkAlt} />
+        <ExternalLink size={18} aria-hidden="true" />
       </BigLinkExternal>
       <ImageGallery images={gallery} />
     </Panel>
@@ -77,20 +70,22 @@ export default PhotosPage;
 
 export const Head = () => <SiteHead />;
 
-export const PhotosPageQuery = graphql`query PhotosPage($id: String!) {
-  markdownRemark(id: {eq: $id}) {
-    html
-    frontmatter {
-      title
-      button
-      gallery {
-        image {
-          childImageSharp {
-            gatsbyImageData(width: 500, quality: 64, layout: CONSTRAINED)
+export const PhotosPageQuery = graphql`
+  query PhotosPage($id: String!) {
+    markdownRemark(id: { eq: $id }) {
+      html
+      frontmatter {
+        title
+        button
+        gallery {
+          image {
+            childImageSharp {
+              gatsbyImageData(width: 500, quality: 64, layout: CONSTRAINED)
+            }
           }
+          caption
         }
-        caption
       }
     }
   }
-}`;
+`;

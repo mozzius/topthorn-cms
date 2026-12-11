@@ -1,9 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { graphql } from 'gatsby';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
-import styled from '@emotion/styled';
+import { ArrowRight } from 'lucide-react';
 
 import Layout, { Panel } from '../components/Layout';
 import SiteHead from '../components/SiteHead';
@@ -14,11 +12,6 @@ import BigLink from '../components/BigLink';
 import SignupForm from '../components/SignupForm';
 import LiveEvent from '../components/LiveEvent';
 import { GatsbyImage } from 'gatsby-plugin-image';
-
-const Icon = styled(FontAwesomeIcon)`
-  height: 16px;
-  margin-left: 10px;
-`;
 
 export const IndexPageTemplate = ({
   image,
@@ -60,7 +53,7 @@ export const IndexPageTemplate = ({
       <Panel>
         <BigLink to="/events">
           {button}
-          <Icon icon={faChevronRight} />
+          <ArrowRight size={19} aria-hidden="true" />
         </BigLink>
       </Panel>
       <SignupForm text={emailForm} />

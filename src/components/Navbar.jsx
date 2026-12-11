@@ -1,414 +1,352 @@
-import React, { useState, useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'gatsby';
+import styled from '@emotion/styled';
+import { ChevronDown, Menu, X } from 'lucide-react';
+
 import logo from '../img/Main_Logo_Colour.png';
 import smallLogo from '../img/horse.png';
-import styled from '@emotion/styled';
-import HamburgerMenu from 'react-hamburger-menu';
-import { css } from '@emotion/react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
 
-const Nav = styled.nav`
-  box-sizing: border-box;
+// Desktop and mobile layouts are both rendered and switched with CSS media
+// queries, so the server-rendered HTML is already correct for the visitor's
+// screen and nothing jumps once JavaScript loads.
+const BREAKPOINT = '960px';
+const MOBILE = `@media (max-width: calc(${BREAKPOINT} - 1px))`;
+const DESKTOP = `@media (min-width: ${BREAKPOINT})`;
+const MOBILE_HEIGHT = 64;
+
+const Header = styled.header`
+  width: 100%;
   background-color: ${({ theme }) => theme.blue};
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: ${({ height }) => height}px;
-  position: ${({ isMobile }) => (isMobile ? 'fixed' : 'absolute')};
-  top: 0;
+  color: white;
   z-index: 10;
-`;
 
-const Inner = styled.div`
-  width: 100%;
-  height: 100%;
-  max-width: ${({ theme }) => theme.width};
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-
-  a {
-    height: 100%;
+  ${MOBILE} {
+    position: sticky;
+    top: 0;
+    height: ${MOBILE_HEIGHT}px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
   }
 `;
 
-const Title = styled.h1`
-  font-family: ${({ theme }) => theme.font};
+const Inner = styled.div`
+  margin: 0 auto;
+  height: 100%;
+  max-width: ${({ theme }) => theme.width};
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  ${DESKTOP} {
+    align-items: flex-end;
+    padding: 14px 20px 0;
+  }
+`;
+
+const Brand = styled(Link)`
+  display: flex;
+  align-items: center;
+  gap: 12px;
   color: white;
-  text-transform: uppercase;
-  font-size: 22px;
-  letter-spacing: 2px;
-  margin: 0 20px 0 10px;
-  line-height: 25px;
-`;
+  text-decoration: none;
 
-const Img = styled.img`
-  height: ${({ size }) => size.height}px;
-  margin-left: 10px;
-  width: ${({ size }) => size.width}px;
-`;
+  &:hover {
+    color: white;
+  }
 
-const Blank = styled.div`
-  height: ${({ height }) => height}px;
-`;
+  .full {
+    display: block;
+    width: 210px;
+    height: auto;
+    margin-bottom: 14px;
+  }
 
-const Icon = styled(FontAwesomeIcon)`
-  height: 15px;
-  margin-left: 5px;
-`;
+  .compact {
+    display: none;
+  }
 
-const Dropdown = ({ text, children }) => {
-  const [dropped, setDropped] = useState(false);
-  const [shown, setShown] = useState(false);
-  const timeRef = useRef();
-
-  useLayoutEffect(() => {
-    const calcShown = () => setShown(dropped);
-    if (dropped) {
-      calcShown();
-    } else {
-      timeRef.current = setTimeout(calcShown, 100);
+  ${MOBILE} {
+    .full {
+      display: none;
     }
-    return () => clearTimeout(timeRef.current);
-  }, [dropped]);
+    .compact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    img {
+      width: 52px;
+      height: auto;
+    }
+    span {
+      font-family: ${({ theme }) => theme.font};
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+  }
+`;
+
+const MenuButton = styled.button`
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  padding: 8px;
+  margin-right: -8px;
+  cursor: pointer;
+  border-radius: 8px;
+
+  ${MOBILE} {
+    display: flex;
+  }
+`;
+
+const Nav = styled.nav`
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a,
+  .sub-toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .sub-toggle svg {
+    transition: transform 0.2s ease;
+  }
+
+  .sub-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  ${DESKTOP} {
+    > ul {
+      display: flex;
+    }
+
+    > ul > li {
+      position: relative;
+    }
+
+    > ul > li > a,
+    .sub-toggle {
+      color: rgba(255, 255, 255, 0.85);
+      padding: 12px 14px 16px;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+
+      &:hover,
+      &.active {
+        color: white;
+        border-bottom-color: rgba(255, 255, 255, 0.7);
+      }
+    }
+
+    .sub {
+      position: absolute;
+      top: 100%;
+      left: 4px;
+      min-width: 210px;
+      padding: 6px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(20, 18, 60, 0.18);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+
+      a {
+        color: ${({ theme }) => theme.text};
+        padding: 9px 12px;
+        border-radius: 6px;
+
+        &:hover,
+        &.active {
+          background: ${({ theme }) => theme.tint};
+          color: ${({ theme }) => theme.blue};
+        }
+      }
+    }
+
+    .has-sub:hover .sub,
+    .has-sub:focus-within .sub,
+    .has-sub.open .sub {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+
+  ${MOBILE} {
+    position: fixed;
+    top: ${MOBILE_HEIGHT}px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    background: white;
+    padding: 12px 0 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s;
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    a,
+    .sub-toggle {
+      width: 100%;
+      justify-content: space-between;
+      color: ${({ theme }) => theme.text};
+      font-size: 18px;
+      padding: 14px 28px;
+
+      &.active {
+        color: ${({ theme }) => theme.blue};
+        font-weight: 700;
+      }
+    }
+
+    li + li {
+      border-top: 1px solid #eeedf4;
+    }
+
+    .sub {
+      display: none;
+      background: ${({ theme }) => theme.tint};
+
+      a {
+        font-size: 16px;
+        padding-left: 44px;
+      }
+
+      li + li {
+        border-top: none;
+      }
+    }
+
+    .has-sub.open .sub {
+      display: block;
+    }
+  }
+`;
+
+const SubMenu = ({ text, onNavigate, children }) => {
+  const [open, setOpen] = useState(false);
 
   return (
-    <>
+    <li
+      className={open ? 'has-sub open' : 'has-sub'}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onMouseLeave={() => setOpen(false)}
+    >
       <button
-        className="dropdown"
-        onClick={() => setDropped((d) => !d)}
-        onKeyDown={() => setDropped((d) => !d)}
-        tabIndex="0"
-        onBlur={(e) =>
-          !e.currentTarget.contains(e.relatedTarget) && setDropped(false)
-        }
+        type="button"
+        className="sub-toggle"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
       >
-        <p>
-          {text}
-          <Icon icon={dropped ? faChevronUp : faChevronDown} />
-        </p>
-        {shown && (
-          <div
-            className={dropped ? 'dropdown-content' : 'dropdown-content hiding'}
-          >
-            {children}
-          </div>
-        )}
+        {text}
+        <ChevronDown size={18} strokeWidth={2} aria-hidden="true" />
       </button>
-    </>
+      <ul className="sub">
+        {React.Children.map(children, (child) => (
+          <li>
+            {React.cloneElement(child, {
+              onClick: () => {
+                setOpen(false);
+                onNavigate();
+              },
+            })}
+          </li>
+        ))}
+      </ul>
+    </li>
   );
 };
 
-const DropdownStyles = ({ isMobile, open, height, windowHeight }) =>
-  isMobile
-    ? css`
-        position: fixed;
-        width: 100%;
-        left: 0;
-        top: ${height}px;
-        height: ${windowHeight - height}px;
-        background-color: white;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px 0;
-        z-index: 15;
-        font-size: 16px;
-        opacity: ${open ? 1 : 0};
-        pointer-events: ${open ? 'auto' : 'none'};
-        transition: opacity 0.2s ease;
-
-        a {
-          height: 45px;
-          color: black;
-          text-decoration: none;
-          padding: 10px 30px;
-
-          &:hover {
-            background-color: #eee;
-          }
-        }
-
-        .dropdown {
-          cursor: pointer;
-          color: black;
-          text-decoration: none;
-          background-color: white;
-          border: none;
-          font-size: 16px;
-          padding: 0;
-
-          p {
-            padding: 10px 30px;
-            margin: 0;
-            text-align: left;
-            height: 45px;
-            display: flex;
-            justify-content: space-between;
-
-            &:hover {
-              background-color: #eee;
-            }
-
-            svg {
-              align-self: center;
-            }
-          }
-
-          @keyframes drop {
-            from {
-              max-height: 0;
-              border-bottom-width: 0;
-            }
-            to {
-              max-height: 150px;
-              border-bottom-width: 1px;
-            }
-          }
-
-          @keyframes undrop {
-            from {
-              max-height: 150px;
-              border-bottom-width: 1px;
-            }
-            to {
-              max-height: 0;
-              border-bottom-width: 0;
-            }
-          }
-
-          .dropdown-content {
-            display: block;
-            width: 100%;
-            background-color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            min-width: 100%;
-            z-index: 20;
-            max-height: 150px;
-            overflow: hidden;
-            max-height: 0;
-            animation: drop 0.1s forwards;
-            transition: max-height 0.2s ease;
-            border-bottom: 1px solid black;
-
-            &.hiding {
-              animation: undrop 0.1s forwards;
-            }
-
-            a {
-              color: black;
-              width: 100%;
-              white-space: unset;
-              text-align: left;
-
-              &:hover {
-                background-color: #eee;
-              }
-            }
-          }
-        }
-      `
-    : css`
-        height: 100%;
-        display: flex;
-        flex-direction: row;
-        align-items: flex-end;
-        position: relative;
-        white-space: nowrap;
-
-        a {
-          padding: 10px 15px;
-          color: white;
-          text-decoration: none;
-          height: 45px;
-        }
-
-        .dropdown {
-          padding: 10px 15px;
-          color: white;
-          cursor: pointer;
-          height: 45px;
-          position: relative;
-          display: flex;
-          flex-direction: row;
-          background: none;
-          border: none;
-          font-size: 16px;
-
-          p {
-            margin: 0;
-          }
-        }
-
-        @keyframes drop {
-          from {
-            opacity: 0;
-            top: 35px;
-          }
-          to {
-            opacity: 1;
-            top: 50px;
-          }
-        }
-
-        @keyframes undrop {
-          from {
-            opacity: 1;
-            top: 50px;
-          }
-          to {
-            opacity: 0;
-            top: 35px;
-          }
-        }
-
-        .dropdown-content {
-          position: absolute;
-          left: 10px;
-          box-shadow: rgba(0, 0, 0, 0.12) 0px 8px 32px 0px;
-          background-color: white;
-          display: flex;
-          flex-direction: column;
-          min-width: 100%;
-          overflow: hidden;
-          border-radius: 5px;
-          text-align: left;
-          opacity: 1;
-          pointer-events: auto;
-          animation: drop 0.1s forwards;
-
-          &.hiding {
-            animation: undrop 0.1s forwards;
-            pointer-events: none;
-          }
-
-          a {
-            color: black;
-            width: 100%;
-            height: unset;
-            background-color: white;
-
-            &:first-of-type {
-              border-radius: 5px 5px 0 0;
-            }
-            &:last-of-type {
-              border-radius: 0 0 5px 5px;
-            }
-
-            &:hover {
-              background-color: #eee;
-            }
-          }
-        }
-      `;
-
-const ContentDropdown = styled.div`
-  ${DropdownStyles}
-`;
-
 const Navbar = () => {
-  const [{ windowWidth, windowHeight }, setWindowSize] = useState({
-    windowWidth: 0,
-    windowHeight: 0,
-  });
   const [open, setOpen] = useState(false);
-  const isMobile = windowWidth < 960;
-  const height = isMobile ? 60 : 175;
+  const close = () => setOpen(false);
 
-  const calcWindowSize = () => {
-    if (window !== undefined) {
-      setWindowSize({
-        windowWidth: window.innerWidth,
-        windowHeight: window.innerHeight,
-      });
-    }
-  };
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
-  useLayoutEffect(() => {
-    if (window !== undefined) {
-      calcWindowSize();
-      window.addEventListener('resize', calcWindowSize);
-    }
-    return () => {
-      if (window !== undefined) {
-        window.removeEventListener('resize', calcWindowSize);
-      }
-    };
-  }, []);
-
-  const ClosingLink = (props) => (
-    <Link onClick={() => setOpen(false)} {...props} />
+  const NavLink = (props) => (
+    <li>
+      <Link activeClassName="active" onClick={close} {...props} />
+    </li>
   );
 
   return (
-    <>
-      <Nav height={height} isMobile={isMobile}>
-        <Inner>
-          {isMobile ? (
-            <>
-              <ClosingLink
-                to="/"
-                css={css`
-                  display: flex;
-                  flex-direction: row;
-                  align-items: center;
-                  text-decoration: none;
-                `}
-              >
-                <Img
-                  src={smallLogo}
-                  alt="Topthorn Arena logo"
-                  size={{ width: 70, height: 60 }}
-                />
-                <Title>TOPTHORN ARENA</Title>
-              </ClosingLink>
-              <HamburgerMenu
-                color="white"
-                css={css`
-                  margin-right: 30px;
-                  cursor: pointer;
-                `}
-                isOpen={open}
-                menuClicked={() => setOpen((o) => !o)}
-                height={20}
-                width={25}
-              />
-            </>
-          ) : (
-            <ClosingLink to="/">
-              <Img
-                src={logo}
-                alt="Topthorn Arena logo"
-                size={{ width: 255, height: 175 }}
-              />
-            </ClosingLink>
-          )}
-          <ContentDropdown
-            isMobile={isMobile}
-            height={height}
-            windowHeight={windowHeight}
-            open={open}
-          >
-            <ClosingLink to="/">Home</ClosingLink>
-            <ClosingLink to="/about">About Us</ClosingLink>
-            <Dropdown text="What's On">
-              <ClosingLink to="/events">Events {'&'} Clinics</ClosingLink>
-              <ClosingLink to="/times">Times</ClosingLink>
-              <ClosingLink to="/results">Results</ClosingLink>
-            </Dropdown>
-            <ClosingLink to="/hire">Arena Hire</ClosingLink>
-            <ClosingLink to="/photographs">Photos</ClosingLink>
-            <ClosingLink to="/contact">Contact</ClosingLink>
-          </ContentDropdown>
-        </Inner>
-      </Nav>
-      <Blank height={height} />
-    </>
+    <Header>
+      <Inner>
+        <Brand to="/" onClick={close} aria-label="Topthorn Arena home">
+          <img
+            className="full"
+            src={logo}
+            alt="Topthorn Arena"
+            width="859"
+            height="589"
+          />
+          <span className="compact">
+            <img src={smallLogo} alt="" width="320" height="273" />
+            <span>Topthorn Arena</span>
+          </span>
+        </Brand>
+        <MenuButton
+          type="button"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X size={28} /> : <Menu size={28} />}
+        </MenuButton>
+        <Nav id="site-nav" className={open ? 'open' : ''}>
+          <ul>
+            <NavLink to="/">Home</NavLink>
+            <NavLink to="/about/">About Us</NavLink>
+            <SubMenu text="What's On" onNavigate={close}>
+              <Link activeClassName="active" to="/events/">
+                Events &amp; Clinics
+              </Link>
+              <Link activeClassName="active" to="/times/">
+                Times
+              </Link>
+              <Link activeClassName="active" to="/results/">
+                Results
+              </Link>
+            </SubMenu>
+            <NavLink to="/hire/">Arena Hire</NavLink>
+            <NavLink to="/photographs/">Photos</NavLink>
+            <NavLink to="/contact/">Contact</NavLink>
+          </ul>
+        </Nav>
+      </Inner>
+    </Header>
   );
 };
 

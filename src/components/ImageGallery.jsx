@@ -5,35 +5,32 @@ import styled from '@emotion/styled';
 
 const Container = styled.section`
   width: 100%;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 16px;
 
-  @media (max-width: 500px) {
-    flex-direction: column;
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-const Item = styled.div`
-  box-sizing: border-box;
-  padding: 15px;
-  width: 50%;
+const Item = styled.figure`
+  margin: 0;
 
-  * {
-    width: 100%;
-  }
-
-  @media (max-width: 500px) {
-    width: 100%;
+  figcaption {
+    margin-top: 8px;
+    font-size: 15px;
+    color: ${({ theme }) => theme.muted};
   }
 `;
 
 const ImageGallery = ({ images }) => (
   <Container>
-    {images.map((item) => (
-      <Item key={item.text}>
+    {images.map((item, i) => (
+      <Item key={i}>
         <PreviewCompatibleImage imageInfo={item} />
-        {item.caption && <p>{item.caption}</p>}
+        {item.caption && <figcaption>{item.caption}</figcaption>}
       </Item>
     ))}
   </Container>

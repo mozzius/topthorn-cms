@@ -13,13 +13,16 @@ const Centered = styled.div`
 `;
 
 export const Panel = styled.section`
-  box-sizing: border-box;
   width: 100%;
   max-width: ${({ theme }) => theme.width};
   display: flex;
   flex-direction: column;
-  padding: 30px 20px;
+  padding: 40px 20px;
   flex-shrink: 0;
+
+  @media (max-width: 600px) {
+    padding: 28px 20px;
+  }
 `;
 
 const Layout = ({ children }) => {

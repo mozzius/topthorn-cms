@@ -8,51 +8,42 @@ const Container = styled.section`
   width: 100%;
   display: flex;
   flex-direction: column;
+  gap: 28px;
+  margin-top: 24px;
 `;
 
 const Item = styled.div`
-  padding: 15px 0;
   width: 100%;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
   align-items: flex-start;
+  gap: 28px;
 
-  @media (max-width: 500px) {
+  @media (max-width: 600px) {
     flex-direction: column;
+    gap: 16px;
   }
 
-  .side {
-    &.image {
-      flex-shrink: 0;
-      width: 50%;
-      max-width: 240px;
-      display: inline-block;
-      margin: 10px 15px 10px 0;
+  .side.image {
+    flex-shrink: 0;
+    width: 40%;
+    max-width: 280px;
 
-      img {
-        width: 100%;
-        height: auto;
-      }
+    @media (max-width: 600px) {
+      width: 100%;
+      max-width: unset;
+    }
+  }
 
-      @media (max-width: 500px) {
-        margin: 0;
-        width: 100%;
-        max-width: unset;
-      }
+  .side.text {
+    flex-grow: 1;
+
+    h3 {
+      margin-top: 0;
     }
 
-    &.text {
-      padding: 0 15px;
-      flex-grow: 1;
-
-      @media (max-width: 500px) {
-        padding: 15px 0 0;
-      }
-
-      h3 {
-        margin-top: 10px;
-      }
+    p:last-child {
+      margin-bottom: 0;
     }
   }
 `;

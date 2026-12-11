@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import createCache from '@emotion/cache';
-import { CacheProvider } from '@emotion/react';
+import { CacheProvider, ThemeProvider } from '@emotion/react';
+import theme from '../theme';
 
 // Render Emotion styles into the preview pane's own <head>. Decap passes the
 // preview iframe's document as a prop; don't look the iframe up by tag name,
@@ -11,7 +12,11 @@ const CSSInjector = ({ document: previewDocument, children }) => {
     [previewDocument]
   );
 
-  return <CacheProvider value={cache}>{children}</CacheProvider>;
+  return (
+    <CacheProvider value={cache}>
+      <ThemeProvider theme={theme}>{children}</ThemeProvider>
+    </CacheProvider>
+  );
 };
 
 export default CSSInjector;

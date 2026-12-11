@@ -1,5 +1,46 @@
-* {
-  font-family: 'Open Sans', sans-serif;
+/* Self-hosted variable fonts (SIL OFL, see /fonts). Preloaded in gatsby-ssr. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces.woff2') format('woff2-variations'),
+    url('/fonts/fraunces.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url('/fonts/figtree.woff2') format('woff2-variations'),
+    url('/fonts/figtree.woff2') format('woff2');
+}
+
+/* Fallbacks sized to match the web fonts' metrics, so the text takes up the
+   same space before and after the real font loads (no layout shift). */
+@font-face {
+  font-family: 'Figtree Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 100.3%;
+  ascent-override: 94.7%;
+  descent-override: 24.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Times');
+  size-adjust: 128.6%;
+  ascent-override: 76%;
+  descent-override: 19.8%;
+  line-gap-override: 0%;
+}
+
+html {
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 80px;
 }
 
 *,
@@ -11,11 +52,71 @@
 body {
   margin: 0;
   padding: 0;
+  font-family: 'Figtree', 'Figtree Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #26243d;
+  background: white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-weight: 400;
+  font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #2f2d5f;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.4rem;
+}
+
+h2 {
+  font-size: 2.1rem;
+  margin: 0.4em 0 0.6em;
+}
+
+h3 {
+  font-size: 1.4rem;
+  margin: 1.2em 0 0.5em;
+}
+
+h4 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: #2f2d5f;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #5a57a8;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid #8d8ad6;
+  outline-offset: 2px;
 }
