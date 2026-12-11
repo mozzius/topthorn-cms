@@ -2,6 +2,7 @@ import React from 'react';
 import { css } from '@emotion/react';
 
 import Layout, { Panel } from '../components/Layout';
+import SiteHead from '../components/SiteHead';
 
 const PrivacyPolicy = () => {
   return (
@@ -220,3 +221,5 @@ const PrivacyPolicy = () => {
 };
 
 export default PrivacyPolicy;
+
+export const Head = () => <SiteHead />;

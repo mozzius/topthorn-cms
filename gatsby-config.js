@@ -7,7 +7,6 @@ module.exports = {
   },
   plugins: [
     'gatsby-plugin-emotion',
-    'gatsby-plugin-react-helmet',
     {
       // keep as first gatsby-source-filesystem plugin for gatsby image support
       resolve: 'gatsby-source-filesystem',
@@ -75,9 +74,39 @@ module.exports = {
       },
     },
     {
-      resolve: 'gatsby-plugin-netlify-cms',
+      resolve: 'gatsby-plugin-decap-cms',
       options: {
         modulePath: `${__dirname}/src/cms/cms.jsx`,
+        // Decap CMS 3.x needs React 19, which no longer ships the UMD files
+        // this plugin copies into /admin. Bundle React and Decap into cms.js
+        // instead, keeping only the Netlify Identity widget as a separate file.
+        customizeWebpackConfig: (config) => {
+          const bundled = ['react', 'react-dom', 'decap-cms-app'];
+          const bundledAssets = [
+            'react.production.min.js',
+            'react-dom.production.min.js',
+            'decap-cms-app.js',
+            'decap-cms-app.js.map',
+          ];
+          config.externals = config.externals.filter(
+            (external) => !bundled.some((name) => name in external)
+          );
+          config.plugins = config.plugins.map((plugin) => {
+            const name = plugin.constructor && plugin.constructor.name;
+            if (name === 'CopyPlugin') {
+              plugin.patterns = plugin.patterns.filter(
+                (pattern) => !bundledAssets.includes(pattern.to)
+              );
+            }
+            if (name === 'HtmlWebpackTagsPlugin') {
+              return new plugin.constructor({
+                tags: ['netlify-identity.js'],
+                append: false,
+              });
+            }
+            return plugin;
+          });
+        },
       },
     },
     'gatsby-plugin-sitemap',

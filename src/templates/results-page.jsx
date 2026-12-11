@@ -5,6 +5,7 @@ import { css } from '@emotion/react';
 import IframeResizer from 'iframe-resizer-react';
 
 import Layout, { Panel } from '../components/Layout';
+import SiteHead from '../components/SiteHead';
 import Content, { HTMLContent } from '../components/Content';
 
 export const ResultsPageTemplate = ({ title, content, contentComponent }) => {
@@ -59,6 +60,8 @@ ResultsPage.propTypes = {
 };
 
 export default ResultsPage;
+
+export const Head = () => <SiteHead />;
 
 export const ResultsPageQuery = graphql`
   query ResultsPage($id: String!) {

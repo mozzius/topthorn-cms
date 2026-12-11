@@ -6,6 +6,7 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import styled from '@emotion/styled';
 
 import Layout, { Panel } from '../components/Layout';
+import SiteHead from '../components/SiteHead';
 import Blurbs from '../components/Blurbs';
 import { HeroTitle } from '../components/FullWidthImage';
 import Content, { HTMLContent } from '../components/Content';
@@ -36,7 +37,18 @@ export const IndexPageTemplate = ({
   return (
     <>
       <HeroTitle>
-        <GatsbyImage image={image.childImageSharp.gatsbyImageData} alt="" />
+        {image && image.childImageSharp ? (
+          <GatsbyImage image={image.childImageSharp.gatsbyImageData} alt="" />
+        ) : (
+          // In the CMS preview the image is a plain URL, not a processed image
+          <div>
+            <img
+              src={image ? image.toString() : ''}
+              alt=""
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+          </div>
+        )}
         <h1>{title}</h1>
         <h3>{subtitle}</h3>
       </HeroTitle>
@@ -97,6 +109,8 @@ IndexPage.propTypes = {
 };
 
 export default IndexPage;
+
+export const Head = () => <SiteHead />;
 
 export const pageQuery = graphql`
   query IndexPageTemplate {

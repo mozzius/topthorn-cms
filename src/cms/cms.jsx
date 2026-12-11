@@ -1,8 +1,6 @@
 import React from 'react';
 
-import CMS from 'netlify-cms-app';
-import uploadcare from 'netlify-cms-media-library-uploadcare';
-import cloudinary from 'netlify-cms-media-library-cloudinary';
+import CMS from 'decap-cms-app';
 
 import IndexPagePreview from './preview-templates/IndexPagePreview';
 import AboutPagePreview from './preview-templates/AboutPagePreview';
@@ -15,53 +13,50 @@ import PhotosPagePreview from './preview-templates/PhotosPagePreview';
 
 import CSSInjector from './CSSInjector';
 
-CMS.registerMediaLibrary(uploadcare);
-CMS.registerMediaLibrary(cloudinary);
-
 CMS.registerPreviewTemplate('index', (props) => (
-  <CSSInjector>
+  <CSSInjector document={props.document}>
     <IndexPagePreview {...props} />
   </CSSInjector>
 ));
 
 CMS.registerPreviewTemplate('about', (props) => (
-  <CSSInjector>
+  <CSSInjector document={props.document}>
     <AboutPagePreview {...props} />
   </CSSInjector>
 ));
 
 CMS.registerPreviewTemplate('events', (props) => (
-  <CSSInjector>
+  <CSSInjector document={props.document}>
     <EventsPagePreview {...props} />
   </CSSInjector>
 ));
 
 CMS.registerPreviewTemplate('hire', (props) => (
-  <CSSInjector>
+  <CSSInjector document={props.document}>
     <HirePagePreview {...props} />
   </CSSInjector>
 ));
 
 CMS.registerPreviewTemplate('results', (props) => (
-  <CSSInjector>
+  <CSSInjector document={props.document}>
     <ResultsPagePreview {...props} />
   </CSSInjector>
 ));
 
 CMS.registerPreviewTemplate('times', (props) => (
-  <CSSInjector>
+  <CSSInjector document={props.document}>
     <TimesPagePreview {...props} />
   </CSSInjector>
 ));
 
 CMS.registerPreviewTemplate('contact', (props) => (
-  <CSSInjector>
+  <CSSInjector document={props.document}>
     <ContactPagePreview {...props} />
   </CSSInjector>
 ));
 
 CMS.registerPreviewTemplate('photos', (props) => (
-  <CSSInjector>
+  <CSSInjector document={props.document}>
     <PhotosPagePreview {...props} />
   </CSSInjector>
 ));

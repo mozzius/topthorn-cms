@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { graphql } from 'gatsby';
 import Layout, { Panel } from '../components/Layout';
+import SiteHead from '../components/SiteHead';
 import Content, { HTMLContent } from '../components/Content';
 import { css } from '@emotion/react';
 import SignupForm from '../components/SignupForm';
@@ -67,6 +68,8 @@ ContactPage.propTypes = {
 };
 
 export default ContactPage;
+
+export const Head = () => <SiteHead />;
 
 export const ContactPageQuery = graphql`
   query ContactPage($id: String!) {
