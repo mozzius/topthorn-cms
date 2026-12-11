@@ -109,7 +109,7 @@ const Footer = () => (
           </p>
           <Social>
             <a
-              href="https://www.facebook.com/TopthornArena/"
+              href="https://www.facebook.com/profile.php?id=61597215365353"
               aria-label="Topthorn Arena on Facebook"
             >
               <img src={facebook} alt="" width="18" height="18" />
