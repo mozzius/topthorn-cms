@@ -24,15 +24,16 @@ export const HeroTitle = styled.div`
     object-position: center;
   }
 
-  /* Darken the photo slightly so the white text is always readable */
+  /* Soft shade behind the title only, so the white text stays readable
+     without dulling the rest of the photo */
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(20, 18, 50, 0.05) 0%,
-      rgba(20, 18, 50, 0.35) 100%
+    background: radial-gradient(
+      ellipse 55% 45% at 50% 50%,
+      rgba(20, 18, 50, 0.28) 0%,
+      rgba(20, 18, 50, 0) 100%
     );
     z-index: 1;
   }
@@ -46,7 +47,7 @@ export const HeroTitle = styled.div`
     text-align: center;
     font-family: ${({ theme }) => theme.font};
     color: white;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 2px 18px rgba(0, 0, 0, 0.35);
   }
 
   h1 {

@@ -1,6 +1,6 @@
 ---
 templateKey: index-page
-image: /img/chs_1538-jn.jpg
+image: /img/dressage-field.jpg
 title: Welcome to Topthorn
 subtitle: Building confidence, encouraging our sport
 event: Testing, please ignore
