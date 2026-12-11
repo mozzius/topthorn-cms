@@ -157,13 +157,28 @@ const Nav = styled.nav`
 
     .sub {
       position: absolute;
-      top: 100%;
+      /* Sit a little below the header so the menu doesn't blend into a
+         white page directly beneath it */
+      top: calc(100% + 10px);
       left: 4px;
       min-width: 210px;
       padding: 6px;
       background: white;
+      border: 1px solid #e4e2ee;
       border-radius: 10px;
-      box-shadow: 0 12px 32px rgba(20, 18, 60, 0.18);
+      box-shadow: 0 4px 10px rgba(20, 18, 60, 0.08),
+        0 16px 40px rgba(20, 18, 60, 0.22);
+
+      /* Invisible bridge over the gap so the menu stays open while the
+         pointer moves down into it */
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -12px;
+        height: 12px;
+      }
       opacity: 0;
       visibility: hidden;
       transform: translateY(-6px);
