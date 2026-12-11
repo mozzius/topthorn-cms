@@ -1,22 +1,36 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { GatsbyImage } from "gatsby-plugin-image";
+import { GatsbyImage } from 'gatsby-plugin-image';
 import { css } from '@emotion/react';
 
 const PreviewCompatibleImage = ({ imageInfo }) => {
   const imageStyle = css`
-    border-radius: 5px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: block;
     width: 100%;
   `;
 
   const { alt = '', childImageSharp, image } = imageInfo;
 
   if (!!image && !!image.childImageSharp) {
-    return <GatsbyImage image={image.childImageSharp.gatsbyImageData} css={imageStyle} alt={alt} />;
+    return (
+      <GatsbyImage
+        image={image.childImageSharp.gatsbyImageData}
+        css={imageStyle}
+        alt={alt}
+      />
+    );
   }
 
   if (!!childImageSharp) {
-    return <GatsbyImage image={childImageSharp.gatsbyImageData} css={imageStyle} alt={alt} />;
+    return (
+      <GatsbyImage
+        image={childImageSharp.gatsbyImageData}
+        css={imageStyle}
+        alt={alt}
+      />
+    );
   }
 
   if (!!image && typeof image === 'string')

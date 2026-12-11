@@ -6,3 +6,8 @@
   NODE_VERSION = "22"
   YARN_VERSION = "1.22.22"
   YARN_FLAGS = "--no-ignore-optional"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

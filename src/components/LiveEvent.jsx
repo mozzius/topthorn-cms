@@ -14,8 +14,9 @@ const Container = styled.div`
   top: -42px;
   width: 100%;
   background-color: ${({ theme }) => theme.blue};
-  border-radius: 10px;
+  border-radius: 14px;
   color: white;
+  box-shadow: 0 10px 30px rgba(20, 18, 60, 0.25);
   padding: 15px 20px;
 
   .inner {
@@ -27,6 +28,12 @@ const Container = styled.div`
       * {
         margin: 0;
       }
+    }
+
+    h1 {
+      color: white;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
     }
   }
 

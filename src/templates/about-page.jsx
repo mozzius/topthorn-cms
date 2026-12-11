@@ -63,26 +63,28 @@ export default AboutPage;
 
 export const Head = () => <SiteHead />;
 
-export const aboutPageQuery = graphql`query AboutPage($id: String!) {
-  markdownRemark(id: {eq: $id}) {
-    html
-    frontmatter {
-      title
-      people {
+export const aboutPageQuery = graphql`
+  query AboutPage($id: String!) {
+    markdownRemark(id: { eq: $id }) {
+      html
+      frontmatter {
+        title
+        people {
+          image {
+            childImageSharp {
+              gatsbyImageData(width: 420, quality: 64, layout: CONSTRAINED)
+            }
+          }
+          title
+          text
+          instagram
+        }
         image {
           childImageSharp {
-            gatsbyImageData(width: 420, quality: 64, layout: CONSTRAINED)
+            gatsbyImageData(quality: 100, layout: FULL_WIDTH)
           }
-        }
-        title
-        text
-        instagram
-      }
-      image {
-        childImageSharp {
-          gatsbyImageData(quality: 100, layout: FULL_WIDTH)
         }
       }
     }
   }
-}`;
+`;

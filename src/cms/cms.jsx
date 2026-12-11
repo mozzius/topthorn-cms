@@ -2,6 +2,9 @@ import React from 'react';
 
 import CMS from 'decap-cms-app';
 
+// Site fonts and base styles for the preview pane (output as cms.css)
+import '../base.css';
+
 import IndexPagePreview from './preview-templates/IndexPagePreview';
 import AboutPagePreview from './preview-templates/AboutPagePreview';
 import EventsPagePreview from './preview-templates/EventsPagePreview';

@@ -2,41 +2,64 @@ import styled from '@emotion/styled';
 
 export const HeroTitle = styled.div`
   display: flex;
-  line-height: 1;
   justify-content: center;
   align-items: stretch;
   flex-direction: column;
   position: relative;
-  height: 400px;
+  height: clamp(300px, 42vw, 460px);
   width: 100%;
+  overflow: hidden;
+  background-color: ${({ theme }) => theme.blue};
 
-  div {
+  > div {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center;
     position: absolute;
     top: 0;
     left: 0;
   }
 
-  * {
+  img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Darken the photo slightly so the white text is always readable */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(20, 18, 50, 0.05) 0%,
+      rgba(20, 18, 50, 0.35) 100%
+    );
+    z-index: 1;
+  }
+
+  h1,
+  h3 {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0 8vw;
     text-align: center;
-    font-family: Merriweather, serif;
+    font-family: ${({ theme }) => theme.font};
     color: white;
-    text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
   }
 
   h1 {
-    margin-top: 0;
-    font-size: 36px;
-    z-index: 2;
-    padding: 0 10vw;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   h3 {
-    font-size: 26px;
-    z-index: 2;
-    padding: 0 10vw;
+    margin-top: 14px;
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+    font-weight: 400;
+    font-style: normal;
+    opacity: 0.95;
   }
 `;
