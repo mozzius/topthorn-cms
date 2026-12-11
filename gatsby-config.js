@@ -1,4 +1,8 @@
+const adapter = require('gatsby-adapter-netlify').default;
+
 module.exports = {
+  // Deploys to Netlify (handles headers, redirects and functions)
+  adapter: adapter(),
   siteMetadata: {
     title: 'Topthorn Arena - Equestrian Centre',
     description:
@@ -104,6 +108,5 @@ module.exports = {
     },
     'gatsby-plugin-sitemap',
     'gatsby-plugin-robots-txt',
-    'gatsby-plugin-netlify', // make sure to keep it last in the array
   ],
 };
